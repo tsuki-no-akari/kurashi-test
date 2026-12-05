@@ -78,3 +78,7 @@ header:after{width:clamp(80px,24vw,150px);height:100%;background-size:100% auto;
 /* v087: reuse the existing theme-matched moon */
 .official-home .official-moon{display:flex;width:44px;height:44px;margin:0 auto 8px;}
 .official-home .official-moon svg{width:44px;height:44px;}
+
+/* v088: balance ivy with the approved lantern; keep central text clear. */
+header:before{width:clamp(80px,24vw,150px);background-size:100% auto;background-position:left top;mask-image:linear-gradient(to right,#000 88%,transparent),linear-gradient(to bottom,#000 86%,transparent);mask-composite:intersect}
+@media(max-width:420px){header:before{width:clamp(80px,24vw,150px)}}
