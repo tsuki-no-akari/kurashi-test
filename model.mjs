@@ -8,12 +8,14 @@ export function judgement(state,kind){return evaluate(fixture(state),state==='�
 
 export function eligibleWordsForMonth(month){return words.filter(w=>w.status==="reviewed-draft"&&(w.condition==="all-season"||(w.condition==="month"&&w.months?.includes(month)))&&(!w.article||articles.some(a=>a.id===w.article&&a.status==="reviewed-draft")));}
 
-// Stable daily rotation in Japan calendar time; seasonal messages get a regular turn.
+// Deterministic daily rotation; interleave heart and knowledge in the browsing queue.
+function dateParts(date){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);if(!m)throw Error('日付形式が不正です');return {day:Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000),month:+m[2]};}
+function rotate(items,n){if(!items.length)return [];const i=((n%items.length)+items.length)%items.length;return [...items.slice(i),...items.slice(0,i)];}
+export function dailyHeartWords(date){const {day,month}=dateParts(date);const all=eligibleWordsForMonth(month).filter(w=>w.kind==='心の言葉');return [...rotate(all.filter(w=>w.condition==='all-season'),day),...rotate(all.filter(w=>w.condition==='month'),day)];}
 export function dailyWords(date){
- const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date); if(!m)throw Error('日付形式が不正です');
- const day=Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000);
- const all=eligibleWordsForMonth(+m[2]); const seasonal=all.filter(w=>w.condition==='month'); const regular=all.filter(w=>w.condition==='all-season');
+ const {day,month}=dateParts(date);const all=eligibleWordsForMonth(month);const seasonal=all.filter(w=>w.condition==='month');const regular=all.filter(w=>w.condition==='all-season');
  const pool=seasonal.length&&day%3===0?seasonal:regular.length?regular:all;
- if(!pool.length)return []; const i=((day%pool.length)+pool.length)%pool.length; const first=pool[i];
- return [first,...all.filter(w=>w.id!==first.id)];
+ const first=rotate(pool,pool===seasonal?Math.floor(day/3):day-Math.floor(day/3))[0];if(!first)return [];
+ const rest=all.filter(w=>w.id!==first.id);const heart=rotate(rest.filter(w=>w.kind==='心の言葉'),day);const knowledge=rotate(rest.filter(w=>w.kind!=='心の言葉'),day);
+ const result=[first];let wantHeart=first.kind!=='心の言葉';let h=0,k=0;while(h<heart.length||k<knowledge.length){if((wantHeart&&h<heart.length)||k>=knowledge.length)result.push(heart[h++]);else result.push(knowledge[k++]);wantHeart=!wantHeart;}return result;
 }

@@ -35,3 +35,29 @@ header{background:url('ivy-left.webp') no-repeat left top/auto 100%;padding:26px
 
 /* v039 responsive polish: preserve artwork, readable live content */
 header{padding-top:20px;padding-bottom:12px;background-size:auto 88%;}header:after{background-size:auto 88%;}header h1{line-height:1.35}header p{line-height:1.5}.daily{padding:14px}.daily h2{margin-bottom:10px}.word-layout{align-items:center;gap:12px}.cat-art{width:40%;max-width:165px}.home-entries button{min-height:106px;gap:4px;padding:10px 6px}.home-entries strong{line-height:1.4}.home-entries small{line-height:1.4}.entry-art{width:48px;height:42px}.home-search label{margin-top:0}.home-about{margin-top:18px}nav button{min-height:48px}main:focus{outline:none}button{touch-action:manipulation}html.large .word-layout{flex-wrap:wrap}html.large .word-layout p{flex:1 1 170px}html.large .cat-art{width:34%;max-width:120px}html.large header h1{font-size:1.35rem}@media(max-width:350px){header{padding-inline:43px}.word-layout{gap:8px}.cat-art{width:36%}.home-entries button{min-height:110px}.home-entries small{font-size:.72rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* v041 device feedback: moon, blended decorative edges, compact home */
+.about-leaf{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;color:#63816c}.about-leaf svg{display:block}
+header{background:none;padding-top:12px;padding-bottom:7px}header:before,header:after{content:"";position:absolute;top:0;height:100%;width:clamp(58px,18vw,115px);pointer-events:none;z-index:-1;mix-blend-mode:multiply}header:before{left:0;background:url('ivy-left.webp') no-repeat left top/auto 100%;mask-image:linear-gradient(to right,#000 62%,transparent),linear-gradient(to bottom,#000 65%,transparent);mask-composite:intersect}header:after{right:0;background:url('lantern-right.webp') no-repeat right top/auto 100%;mask-image:linear-gradient(to left,#000 62%,transparent),linear-gradient(to bottom,#000 65%,transparent);mask-composite:intersect}header p{margin:2px 0}.home-date,.home-safety{margin-bottom:4px}.daily{padding:12px;margin-bottom:8px}.daily h2{margin-bottom:6px;padding-bottom:5px}.daily .actions{margin-top:8px}.home-search{padding:10px;margin-bottom:10px}.home-entries button{min-height:96px}.home-about{margin-top:14px}.cat-art,.entry-art{mask-image:radial-gradient(ellipse farthest-corner at center,#000 79%,transparent 100%)}html.large .home-entries button{min-height:140px}
+
+/* v042 theme-matched pastel moon, independent of safety colours */
+:root{--moon-fill:#c3d3ad;--moon-edge:#80956e;--moon-star:#96aa80}
+html[data-theme="asagi"]{--moon-fill:#b5dfe4;--moon-edge:#6099a5;--moon-star:#75aeb8}
+html[data-theme="ai"]{--moon-fill:#becde8;--moon-edge:#7d96c1;--moon-star:#91a8ce}
+.about-leaf{flex-basis:36px}.about-leaf .moon-shape{fill:var(--moon-fill);stroke:var(--moon-edge)}.about-leaf .moon-star{fill:var(--moon-star)}
+
+/* v043 unified navigation */
+nav .nav-icon{width:23px;height:23px;flex:none;display:block;color:inherit}nav button{gap:4px;color:#506b57;background:transparent;border-radius:12px}nav button[aria-current=page]{background:#e2ecdf;color:#344b43}html:is([data-theme="asagi"],[data-theme="ai"]) nav button{color:var(--accent)}html:is([data-theme="asagi"],[data-theme="ai"]) nav button[aria-current=page]{background:var(--wash);border-color:var(--accent)}.about-heading{background-image:url('ivy-left.webp');background-size:55px auto}
+
+/* v048 icon-only favorites, accessible toggle */
+button.fav-heart,button.fav-heart[aria-pressed=true]{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:0 0 44px;width:44px;min-width:44px;min-height:44px;padding:8px;border:0;background:transparent;box-shadow:none;color:var(--accent,#63816c);border-radius:8px}button.fav-heart svg{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}button.fav-heart[aria-pressed=true] svg{fill:currentColor}button.fav-heart:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* v049 compact saved lists */
+.favorite-tabs{display:flex;flex-wrap:wrap;gap:6px}.favorite-tabs button{flex:1 1 auto;min-height:44px;font-size:.9em}.saved-entry{display:flex;align-items:center;gap:8px}.saved-copy{flex:1;min-width:0;overflow-wrap:anywhere}.saved-copy p{margin:0.35em 0}.saved-copy .saved-title{background:none;border:0;box-shadow:none;padding:4px 0;text-align:left;color:var(--accent);font-weight:600;min-height:44px}.saved-entry .fav-heart{align-self:center}
+
+.developer-tools{margin:1rem 0;padding:.8rem;border:1px solid currentColor;border-radius:12px;} .developer-tools>summary{cursor:pointer;font-size:.9em;padding:.3rem 0;} .developer-tools>section{margin-top:.8rem;}
+
+/* v051 compact dictionary and seasonal navigation */
+section.dict-row{display:flex;align-items:center;gap:4px;padding:4px 10px;margin-bottom:7px}.dict-link{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0;text-align:left;border:0;background:transparent;box-shadow:none;padding:8px 4px;color:inherit}.dict-link span:first-child{min-width:0;overflow-wrap:anywhere}.dict-link strong,.dict-link small{display:block}.dict-link small{font-size:.78em;opacity:.85}.season-links{display:grid;gap:8px;margin:12px 0 20px}.season-links button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;min-height:48px;color:var(--accent,#405e4a);background:var(--wash,#f4f6ee)}
+
+.dict-search-line{display:flex;align-items:center;gap:8px}.dict-search-line input{flex:1;min-width:0;width:100%}.dict-search-line button{min-width:44px;min-height:44px}.result-count{font-size:.85em;color:var(--muted, #52685b);margin:8px 4px;}
