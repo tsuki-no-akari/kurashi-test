@@ -63,3 +63,10 @@ section.dict-row{display:flex;align-items:center;gap:4px;padding:4px 10px;margin
 .dict-search-line{display:flex;align-items:center;gap:8px}.dict-search-line input{flex:1;min-width:0;width:100%}.dict-search-line button{min-width:44px;min-height:44px}.result-count{font-size:.85em;color:var(--muted, #52685b);margin:8px 4px;}
 
 .cut-figure{margin:1em 0;padding:10px;background:#f7f3e8;color:#665747;border-radius:14px;text-align:center}.cut-figure svg{display:block;width:100%;max-width:320px;margin:auto}.cut-figure figcaption{font-size:.85em}
+
+/* v085: simple introduction and official-site entrance */
+.about-story .about-heading{background:none;padding:16px 8px;text-align:center;}
+.official-home{margin:18px 0 8px;padding:18px 14px;border:1px solid var(--accent,#a8bba4);border-radius:16px;background:var(--wash,#f0f5ed);text-align:center;}
+.official-home h2{font-size:1.08rem;margin:0 0 6px;color:var(--accent,#52685b);}
+.official-home p{margin:6px 0;font-size:.85rem;}
+.official-home a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;padding:6px 16px;border:1px solid var(--accent,#648776);border-radius:12px;color:var(--accent,#52685b);text-decoration:none;max-width:100%;}

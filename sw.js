@@ -1,5 +1,5 @@
-const CACHE='kurashi-test-v084';
-const FILES=['index.html','style.css?v=084','app.mjs?v=084','live-weather.mjs?v=084','live-warning.mjs?v=084','guidance.mjs?v=084','model.mjs?v=084','rules.mjs?v=084','content.mjs?v=084','storage.mjs?v=084','manifest.webmanifest','icon-192.png','icon-512.png','cat.svg','ivy.svg','menu-book.webp','lantern-right.webp','menu-heart.webp','menu-house.webp','ivy-left.webp','cat-scene.webp','menu-season.webp'];
+const CACHE='kurashi-test-v085';
+const FILES=['index.html','style.css?v=085','app.mjs?v=085','live-weather.mjs?v=085','live-warning.mjs?v=085','guidance.mjs?v=085','model.mjs?v=085','rules.mjs?v=085','content.mjs?v=085','storage.mjs?v=085','manifest.webmanifest','icon-192.png','icon-512.png','cat.svg','ivy.svg','menu-book.webp','lantern-right.webp','menu-heart.webp','menu-house.webp','ivy-left.webp','cat-scene.webp','menu-season.webp'];
 const url=p=>new URL(p,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(url(p),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kurashi-test-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
