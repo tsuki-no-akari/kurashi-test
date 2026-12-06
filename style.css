@@ -82,3 +82,6 @@ header:after{width:clamp(80px,24vw,150px);height:100%;background-size:100% auto;
 /* v088: balance ivy with the approved lantern; keep central text clear. */
 header:before{width:clamp(80px,24vw,150px);background-size:100% auto;background-position:left top;mask-image:linear-gradient(to right,#000 88%,transparent),linear-gradient(to bottom,#000 86%,transparent);mask-composite:intersect}
 @media(max-width:420px){header:before{width:clamp(80px,24vw,150px)}}
+
+/* Optional, direct dictionary entry from a daily word. */
+button.curiosity-link{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:10px 12px;min-height:48px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;white-space:normal;line-height:1.5;box-sizing:border-box} .curiosity-copy{flex:1;min-width:0;overflow-wrap:anywhere} .curiosity-copy small,.curiosity-copy strong{display:block} .curiosity-copy small{font-weight:normal;font-size:.76em} .curiosity-copy strong{font-size:1em} .curiosity-icon{display:flex;align-items:center;flex:none} .curiosity-icon svg{width:22px;height:22px} button.curiosity-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
