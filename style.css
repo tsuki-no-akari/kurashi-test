@@ -85,3 +85,11 @@ header:before{width:clamp(80px,24vw,150px);background-size:100% auto;background-
 
 /* Optional, direct dictionary entry from a daily word. */
 button.curiosity-link{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:10px 12px;min-height:48px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;white-space:normal;line-height:1.5;box-sizing:border-box} .curiosity-copy{flex:1;min-width:0;overflow-wrap:anywhere} .curiosity-copy small,.curiosity-copy strong{display:block} .curiosity-copy small{font-weight:normal;font-size:.76em} .curiosity-copy strong{font-size:1em} .curiosity-icon{display:flex;align-items:center;flex:none} .curiosity-icon svg{width:22px;height:22px} button.curiosity-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.beginner-list>summary{cursor:pointer;padding:.7rem .2rem;font-weight:600;line-height:1.5}.beginner-list>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}.beginner-list .dict-row{margin-top:.35rem}
+
+.atlas-now{border:1px solid var(--line, #a9b8ae);border-radius:18px;padding:16px;margin:12px 0 20px;background:var(--card, transparent)}.atlas-now h3{margin:12px 0 8px}.atlas-now p{line-height:1.7}.atlas-entries button{text-align:left}.atlas-entries small{font-weight:normal}
+
+/* RC32 article illustrations */
+.article-illustration{margin: .65rem auto .85rem; max-width: 320px; width: 90%;}
+.article-illustration img{display:block;width:100%;height:auto;object-fit:contain;}
