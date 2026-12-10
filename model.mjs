@@ -1,6 +1,6 @@
-import {evaluate} from './rules.mjs?v=100rc37';
+import {evaluate} from './rules.mjs?v=100rc39b32';
 export const states=['未設定','読込中','取得成功','通信失敗','期限切れ','警報未取得','警報あり','欠測'];
-import {articles,words} from './content.mjs?v=100rc37';
+import {articles,words} from './content.mjs?v=100rc39b32';
 export {articles,words};
 // Prefer article titles and reading/keywords over incidental mentions in the body.
 export function search(q='',group='',category=''){
@@ -26,5 +26,16 @@ export function dailyWords(date){
  const pool=seasonal.length&&day%3===0?seasonal:regular.length?regular:all;
  const first=rotate(pool,pool===seasonal?Math.floor(day/3):day-Math.floor(day/3))[0];if(!first)return [];
  const rest=all.filter(w=>w.id!==first.id);const heart=rotate(rest.filter(w=>w.kind==='心の言葉'),day);const knowledge=rotate(rest.filter(w=>w.kind!=='心の言葉'),day);
- const result=[first];let wantHeart=first.kind!=='心の言葉';let h=0,k=0;while(h<heart.length||k<knowledge.length){if((wantHeart&&h<heart.length)||k>=knowledge.length)result.push(heart[h++]);else result.push(knowledge[k++]);wantHeart=!wantHeart;}return result;
+ // Spread heart words through the whole queue rather than exhausting them early.
+ const categoryById=new Map(articles.map(a=>[a.id,a.category]));
+ const result=[first];let h=0;const total=heart.length+knowledge.length;
+ let lastCategory=first.kind==='心の言葉'?null:categoryById.get(first.article);
+ for(let i=0;i<total;i++){
+  const target=Math.floor((i+1)*heart.length/total);
+  if(h<target||!knowledge.length){result.push(heart[h++]);lastCategory=null;continue;}
+  let j=knowledge.findIndex(w=>categoryById.get(w.article)!==lastCategory);
+  if(j<0)j=0;
+  const [next]=knowledge.splice(j,1);result.push(next);lastCategory=categoryById.get(next.article);
+ }
+ return result;
 }
