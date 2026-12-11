@@ -1,6 +1,6 @@
-import {evaluate} from './rules.mjs?v=100rc39b92';
+import {evaluate} from './rules.mjs?v=100rc39b93';
 export const states=['未設定','読込中','取得成功','通信失敗','期限切れ','警報未取得','警報あり','欠測'];
-import {articles,words} from './content.mjs?v=100rc39b92';
+import {articles,words} from './content.mjs?v=100rc39b93';
 export {articles,words};
 // Prefer article titles and reading/keywords over incidental mentions in the body.
 export function search(q='',group='',category=''){

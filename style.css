@@ -98,5 +98,5 @@ button.curiosity-link{display:flex;align-items:center;gap:10px;width:100%;text-a
 
 .weather-art{width:32px;height:32px;vertical-align:middle;flex:none}.weather-art-group{display:inline-flex;gap:2px;align-items:center}.weather-home{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;max-width:100%;white-space:normal}.home-date{flex-wrap:wrap}.home-motto{font-size:.85em;margin:.25em 0 .55em}
 
-/* b92: one watercolor icon in the home forecast only */
+/* b93: one watercolor icon in the home forecast only */
 .weather-art{width:48px;height:48px;object-fit:contain;display:block}.weather-art-group:empty{display:none}.weather-home{display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:start;gap:0 7px}.weather-art-group{grid-row:1 / span 2}.weather-home>span:not(.weather-art-group){grid-column:2}.weather-home>span:only-child{grid-column:1 / -1}
