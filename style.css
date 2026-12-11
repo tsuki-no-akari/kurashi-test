@@ -95,3 +95,5 @@ button.curiosity-link{display:flex;align-items:center;gap:10px;width:100%;text-a
 .article-illustration img{display:block;width:100%;height:auto;object-fit:contain;}
 
 .moon-guide{width:40%;max-width:165px;flex:none;text-align:center}.moon-guide .cat-art{width:100%;max-width:100%}.moon-guide small{display:block;font-size:.78rem;line-height:1.5;margin-top:.25rem}
+
+.weather-art{width:32px;height:32px;vertical-align:middle;flex:none}.weather-art-group{display:inline-flex;gap:2px;align-items:center}.weather-home{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;max-width:100%;white-space:normal}.home-date{flex-wrap:wrap}.home-motto{font-size:.85em;margin:.25em 0 .55em}

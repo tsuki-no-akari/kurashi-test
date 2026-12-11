@@ -12,3 +12,11 @@ export async function fetchForecast(office,code){const controller=new AbortContr
 export function forecastURL(office){if(!/^\d{6}$/.test(office))throw Error('地域未選択');return `https://www.jma.go.jp/bosai/forecast/data/forecast/${office}.json`;}
 export function parseAreas(raw){return Object.entries(raw?.class10s||{}).filter(([code,a])=>/^\d{6}$/.test(code)&&/^\d{6}$/.test(a.parent)&&typeof a.name==='string'&&typeof raw.offices?.[a.parent]?.name==='string').map(([code,a])=>({code,office:a.parent,name:raw.offices[a.parent].name+' / '+a.name})).sort((a,b)=>a.code.localeCompare(b.code));}
 export async function fetchAreas(){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch('https://www.jma.go.jp/bosai/common/const/area.json',{signal:c.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('通信エラー');const a=parseAreas(await r.json());if(!a.length)throw Error('地域一覧なし');return a;}finally{clearTimeout(t);}}
+
+// Icons summarize explicit forecast text, never probability or observed conditions.
+export function weatherKinds(text){return [...new Set((String(text).match(/晴|曇|くもり|雨|雪/g)||[]).map(x=>({'晴':'sun','曇':'cloud','くもり':'cloud','雨':'rain','雪':'snow'})[x]))];}
+export function todayForecast(live,status,now=Date.now()){
+ if(status!=='取得成功'||!live||!(now-Date.parse(live.fetched)>=0&&now-Date.parse(live.fetched)<1800000&&now-Date.parse(live.issued)>=-300000&&now-Date.parse(live.issued)<86400000))return null;
+ const day=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+ return (live.weather||[]).filter(r=>Number.isFinite(Date.parse(r.time))&&Date.parse(r.time)<=now&&day(Date.parse(r.time))===day(now)).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))[0]||null;
+}
